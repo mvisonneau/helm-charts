@@ -129,7 +129,7 @@ config:
   # # Complete configuration syntax reference available here:
   # # https://github.com/mvisonneau/gitlab-ci-pipelines-exporter/blob/master/docs/configuration_syntax.md
   # gitlab:
-  #   url: https://gitlab.example.com
+  #   url: https://gitlab.example.com/
   #   token: <your_token>
   #   enable_health_check: true
   #   enable_tls_verify: true
@@ -195,6 +195,15 @@ redis:
     persistence:
       # redis.master.persistence.enabled -- persist data
       enabled: false
+  
+    # redis.master.resources -- configure redis resources
+    resources: {}
+    #  requests:
+    #    cpu: 1
+    #    memory: 256Mi
+    #  limits:
+    #    cpu: 2
+    #    memory: 512Mi 
 
 ## Ingress configuration (useful when looking to expose /webhook endpoint externally)
 ingress:
