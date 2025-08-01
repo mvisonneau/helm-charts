@@ -72,19 +72,23 @@ strategy:
 
 ## Liveness and Readiness probes
 ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
-livenessProbe:
-  httpGet:
-    path: /health/live
-    port: 8080
+healthCheck:
+  enabled: true
 
-readinessProbe:
-  httpGet:
-    path: /health/ready
-    port: 8080
-  initialDelaySeconds: 5
-  timeoutSeconds: 5
-  failureThreshold: 3
-  periodSeconds: 30
+  livenessProbe:
+    enabled: true
+    httpGet:
+      path: /health/live
+      port: 8080
+
+  readinessProbe:
+    httpGet:
+      path: /health/ready
+      port: 8080
+    initialDelaySeconds: 5
+    timeoutSeconds: 5
+    failureThreshold: 3
+    periodSeconds: 30
 
 # nodeSelector -- node selector for pod assignment
 ## ref: https://kubernetes.io/docs/user-guide/node-selection/

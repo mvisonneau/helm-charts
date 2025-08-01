@@ -79,11 +79,13 @@ spec:
             - name: exporter
               containerPort: 8080
               protocol: TCP
-{{- with .Values.livenessProbe }}
+{{- if .Values.healthCheck.enabled }}
+{{- with .Values.healthCheck.livenessProbe }}
           livenessProbe: {{ toYaml . | nindent 12 }}
 {{- end }}
-{{- with .Values.readinessProbe }}
+{{- with .Values.healthCheck.readinessProbe }}
           readinessProbe: {{ toYaml . | nindent 12 }}
+{{- end }}
 {{- end }}
 {{- with .Values.resources }}
           resources: {{ toYaml . | nindent 12 }}
