@@ -60,10 +60,10 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 Create the name of the service account
 */}}
 {{- define "app.serviceAccountName" -}}
-{{- if .Values.rbac.enabled -}}
-    {{ default (include "app.fullname" .) .Values.rbac.serviceAccount.name }}
+{{- if or .Values.rbac.enabled .Values.serviceAccount.create -}}
+    {{ default (include "app.fullname" .) .Values.serviceAccount.name }}
 {{- else -}}
-    {{ default "default" .Values.rbac.serviceAccount.name }}
+    {{ default "default" .Values.serviceAccount.name }}
 {{- end -}}
 {{- end -}}
 

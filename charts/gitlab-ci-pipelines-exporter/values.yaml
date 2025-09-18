@@ -234,6 +234,8 @@ ingress:
 rbac:
   enabled: false
   clusterRole: ""
-  # serviceAccount -- default name of serviceAccount is "default" if you don't define the name by yourself
-  serviceAccount:
-    name: ""
+
+# explicit serviceAccount creation -- default name of serviceAccount is "default" if you don't define the name by yourself
+serviceAccount:
+  create: true
+  name: ""
