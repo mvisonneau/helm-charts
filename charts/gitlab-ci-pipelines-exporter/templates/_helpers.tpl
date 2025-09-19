@@ -132,4 +132,11 @@ projects: {{ toYaml . | nindent 2 }}
 wildcards: {{ toYaml . | nindent 2 }}
 
 {{- end }}
+{{- with .Values.config.opentelemetry }}
+opentelemetry:
+  {{- with .grpc_endpoint }}
+  grpc_endpoint: {{ . }}
+  {{- end }}
+
+{{- end }} 
 {{- end -}}
