@@ -66,6 +66,12 @@ resources: {}
 #    cpu: 50m
 #    memory: 64Mi
 
+# volumeMounts -- named volumes to be mounted into the deployment pods
+volumeMounts: []
+
+# volumes -- volumes to create
+volumes: []
+
 strategy:
   # strategy -- deployment strategy type
   type: RollingUpdate
